@@ -19,6 +19,8 @@
   const notesKey = "c2j-notes";
   const localAddedKey = "c2j-added";
 
+  const requested = new URLSearchParams(location.search).get("item");
+  let libraryRevealed = false;
   let kind = "all";
   let query = "";
   let custom = [];
@@ -26,6 +28,7 @@
   let saved = new Set(JSON.parse(localStorage.getItem(savedKey) || "[]"));
   let open = new Set(JSON.parse(localStorage.getItem(openKey) || "[]"));
   let notes = JSON.parse(localStorage.getItem(notesKey) || "{}");
+  if (requested) open.add(requested);
 
   function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -88,7 +91,7 @@
       const isOpen = open.has(item.id);
       const note = notes[item.id] || "";
       return (
-        '<article class="entry">' +
+        '<article class="entry" id="item-' + esc(item.id) + '">' +
           '<div class="entry-meta"><b>' + esc(item.year) + "</b>" + esc(item.source) +
             (item.custom ? "<br>Added by the team" : "") +
           "</div>" +
@@ -118,6 +121,13 @@
         "</article>"
       );
     }).join("");
+    if (requested && !libraryRevealed) {
+      const node = document.getElementById("item-" + requested);
+      if (node) {
+        libraryRevealed = true;
+        node.scrollIntoView({ block: "start" });
+      }
+    }
   }
 
   function showAddError(message) {

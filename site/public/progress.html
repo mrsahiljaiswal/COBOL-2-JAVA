@@ -33,25 +33,36 @@
     </nav>
   </header>
   <main id="main" class="wrap">
-    <header class="mast">
-      <h1>Sixteen weeks, four seats.</h1>
-      <p class="lede">Tasks are already split across the lead, the parser, the Java emitter, and verification. Put a name on a seat, or send an invite link. Everyone using this server sees the same board.</p>
+    <header class="mast program">
+      <h1>Read it, score it,<br>then build it.</h1>
+      <p class="lede">Sixteen weeks, in that order. Papers and articles first, then the models and benchmark scores those papers cite, then the compiler those scores justify. Each step already has a seat.</p>
     </header>
     <div id="board-error"></div>
+    <div id="phases" class="phases"></div>
     <div id="stats" class="stats"></div>
+    <div class="filters" id="board-filters">
+      <label class="seat-filter">Seat
+        <select id="focus"></select>
+      </label>
+      <div id="tracks" class="track-row" role="group" aria-label="Kind of work">
+        <button type="button" class="chip" data-track="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-track="paper" aria-pressed="false">Papers</button>
+        <button type="button" class="chip" data-track="article" aria-pressed="false">Articles</button>
+        <button type="button" class="chip" data-track="model" aria-pressed="false">Models</button>
+        <button type="button" class="chip" data-track="bench" aria-pressed="false">Benchmarks</button>
+        <button type="button" class="chip" data-track="spec" aria-pressed="false">Specs</button>
+        <button type="button" class="chip" data-track="repo" aria-pressed="false">Repositories</button>
+        <button type="button" class="chip" data-track="build" aria-pressed="false">Build</button>
+      </div>
+    </div>
     <div class="desk">
       <section>
-        <div class="toolbar">
-          <label>Show tasks for
-            <select id="focus"></select>
-          </label>
-        </div>
         <div id="weeks"></div>
       </section>
       <aside id="roster" class="roster" aria-label="Project seats"></aside>
     </div>
   </main>
-  <p class="footer">The board is shared with everyone who opens this site. Invite links use this site’s address. Saved marks and your notes stay in this browser.</p>
+  <p class="footer">The order is fixed: read, then score, then build. Seats can be reassigned. Invite links use this site’s address.</p>
   <script src="/theme.js"></script>
   <script src="/progress.js"></script>
 </body>

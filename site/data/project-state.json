@@ -1,13 +1,41 @@
 {
   "project": {
     "name": "COBOL to Java",
-    "horizon": "16 weeks"
+    "horizon": "16 weeks",
+    "planVersion": 2
   },
+  "phases": [
+    {
+      "month": 1,
+      "name": "Read",
+      "weeks": "1–4",
+      "summary": "Papers, articles, and the language specs, in the order the argument needs."
+    },
+    {
+      "month": 2,
+      "name": "Score",
+      "weeks": "5–8",
+      "summary": "Run the models and the benchmarks. A published number is not ours until we reproduce it, or write down why we could not."
+    },
+    {
+      "month": 3,
+      "name": "Build",
+      "weeks": "9–12",
+      "summary": "Parser, runtime, and emitter. The model does not get to invent structure or arithmetic."
+    },
+    {
+      "month": 4,
+      "name": "Defend",
+      "weeks": "13–16",
+      "summary": "The guarded rewrite, the comparison table, the report, and the viva."
+    }
+  ],
+  "resources": [],
   "members": [
     {
       "id": "lead",
       "role": "Team lead",
-      "focus": "IR contract, runtime, reviews",
+      "focus": "The argument, the scorecard, and the gate in front of the model",
       "name": "Sahil Jaiswal",
       "email": "",
       "status": "active",
@@ -16,7 +44,7 @@
     {
       "id": "parser",
       "role": "Compiler frontend",
-      "focus": "Preprocessor, AST, symbol table",
+      "focus": "Grammar, the AST, and the structure the model is not allowed to invent",
       "name": "",
       "email": "",
       "status": "open",
@@ -25,7 +53,7 @@
     {
       "id": "emitter",
       "role": "Java backend",
-      "focus": "Runtime library and code emission",
+      "focus": "Types, the runtime, and Java that has to match GnuCOBOL",
       "name": "",
       "email": "",
       "status": "open",
@@ -34,7 +62,7 @@
     {
       "id": "qa",
       "role": "Verification",
-      "focus": "Corpus, parity harness, workbench",
+      "focus": "The harness, the reproduced scores, and the diff that can veto a rewrite",
       "name": "",
       "email": "",
       "status": "open",
@@ -45,563 +73,770 @@
     {
       "id": "w1",
       "month": 1,
-      "monthLabel": "Foundation",
+      "monthLabel": "Read",
       "week": 1,
-      "title": "Scope lock and benchmark corpus",
-      "deliverable": "Frozen COBOL-85 subset and 15 benchmark programs",
+      "title": "The clashes that have no Java statement",
+      "deliverable": "A one-page construct map the four seats agree on",
+      "question": "What in COBOL has no Java statement?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w1t1",
-          "title": "Install GnuCOBOL and JDK 21 on every machine",
+          "title": "Read Sneed, Migrating from COBOL to Java",
           "assigneeId": "lead",
-          "status": "todo"
+          "status": "todo",
+          "kind": "paper",
+          "ref": "sneed",
+          "detail": "Write down REDEFINES, packed decimal, PERFORM THRU, and GO TO, and the warning that a faithful translation becomes JOBOL."
         },
         {
           "id": "w1t2",
-          "title": "Collect 15–25 self-contained batch COBOL programs",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Read the Enterprise COBOL language reference on PICTURE, REDEFINES, PERFORM, and ON SIZE ERROR",
+          "assigneeId": "parser",
+          "status": "todo",
+          "kind": "spec",
+          "ref": "lrm",
+          "detail": "Mark the COBOL-85 subset we will freeze. Dialect beyond that list is a warning, not a surprise."
         },
         {
           "id": "w1t3",
-          "title": "Write the in-scope and out-of-scope construct list",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Read IBM’s COBOL-to-Java type map and the BigDecimal contract",
+          "assigneeId": "emitter",
+          "status": "todo",
+          "kind": "spec",
+          "ref": "map",
+          "detail": "Adopt the table: COMP-3 and zoned decimal to BigDecimal, COMP-5 to integers, groups to byte arrays. Scale is part of the type."
         },
         {
           "id": "w1t4",
-          "title": "Create the Git repository, branch rules, and CI job",
-          "assigneeId": "parser",
-          "status": "todo"
+          "title": "Read the GnuCOBOL guides and install the compiler",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "spec",
+          "ref": "gnucobol",
+          "detail": "GnuCOBOL is the left side of every later score. Note where it is not a z/OS runtime."
         }
       ]
     },
     {
       "id": "w2",
       "month": 1,
-      "monthLabel": "Foundation",
+      "monthLabel": "Read",
       "week": 2,
-      "title": "Golden output harness",
-      "deliverable": "GnuCOBOL runner that records stdout and output files",
+      "title": "The numbers the papers actually published",
+      "deliverable": "A score sheet: each published figure, and the corpus it was measured on",
+      "question": "Where do rules beat models, and where do models beat rules?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w2t1",
-          "title": "Compile the benchmark programs with GnuCOBOL",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Read the ICSE-SEIP 2026 watsonx paper",
+          "assigneeId": "lead",
+          "status": "todo",
+          "kind": "paper",
+          "ref": "icse26",
+          "detail": "Record the class-designer setup and the median functional score, about 75%. The model fills methods. It does not invent the classes."
         },
         {
           "id": "w2t2",
-          "title": "Build deterministic input files, including numeric edge cases",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Read the AISM 2026 comparison of COBOL4J, XMainframe, and Qwen",
+          "assigneeId": "parser",
+          "status": "todo",
+          "kind": "paper",
+          "ref": "aism26",
+          "detail": "Record COBOL4J at 86.4% functional pass, XMainframe near 55%, and the finding that a refactor broke correctness about half the time."
         },
         {
           "id": "w2t3",
-          "title": "Record golden stdout, return codes, and file checksums",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Read Gandhi, logically correct then readable Java",
+          "assigneeId": "emitter",
+          "status": "todo",
+          "kind": "paper",
+          "ref": "gandhi",
+          "detail": "Record 81.99% execution accuracy and the corpus: short CodeNet samples, not multi-copybook batch jobs."
         },
         {
           "id": "w2t4",
-          "title": "Hand-translate two small COBOL programs into the target Java style",
-          "assigneeId": "emitter",
-          "status": "todo"
+          "title": "Read Lost in Translation",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "paper",
+          "ref": "lost",
+          "detail": "List the bug classes the harness must catch: types, control flow, libraries, and I/O. Compiling is not a match."
         }
       ]
     },
     {
       "id": "w3",
       "month": 1,
-      "monthLabel": "Foundation",
+      "monthLabel": "Read",
       "week": 3,
-      "title": "Preprocessor and parser",
-      "deliverable": "Fixed-format normalizer and a COBOL-85 AST",
+      "title": "What counts as evidence",
+      "deliverable": "The three checks this project will run, written down",
+      "question": "What evidence shows the Java matches the COBOL?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w3t1",
-          "title": "Strip columns 1–6 and handle column-7 comments and continuations",
-          "assigneeId": "parser",
-          "status": "todo"
+          "title": "Read K-COBAgent",
+          "assigneeId": "lead",
+          "status": "todo",
+          "kind": "paper",
+          "ref": "kcob",
+          "detail": "Note the order we will copy: lookup, then deterministic rules, then an LLM fallback, at most three tries against a GnuCOBOL oracle."
         },
         {
           "id": "w3t2",
-          "title": "Inline COPY copybooks before parse",
+          "title": "Read AlphaTrans",
           "assigneeId": "parser",
-          "status": "todo"
+          "status": "todo",
+          "kind": "paper",
+          "ref": "alpha",
+          "detail": "Translation order is the call graph. Leaves move before callers. Cycles and global state still need a shared context object."
         },
         {
           "id": "w3t3",
-          "title": "Wire ProLeap or the ANTLR Cobol85 grammar",
-          "assigneeId": "parser",
-          "status": "todo"
+          "title": "Read the IBM testing paper",
+          "assigneeId": "emitter",
+          "status": "todo",
+          "kind": "paper",
+          "ref": "test2504",
+          "detail": "COBOL inputs become JUnit on the Java side. Note path explosion on deep loops so we do not promise symbolic tests for every program."
         },
         {
           "id": "w3t4",
-          "title": "Serialize the AST and symbol table to JSON",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Read the validation paper, then the quality paper beside it",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "paper",
+          "ref": "val2506",
+          "detail": "A mock has to sit on a real boundary. The quality paper’s judge model will not catch a one-cent bug, so it is not one of our three checks."
         }
       ]
     },
     {
       "id": "w4",
       "month": 1,
-      "monthLabel": "Foundation",
+      "monthLabel": "Read",
       "week": 4,
-      "title": "Month 1 gate",
-      "deliverable": "One program goes COBOL to Java and matches GnuCOBOL",
+      "title": "Articles against the papers",
+      "deliverable": "A gap note: the sentence this project exists to prove",
+      "question": "Which claims are product narrative, and which have a number?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w4t1",
-          "title": "Connect preprocessor, parser, and a minimal IR",
+          "title": "Read the IBM modernization article, then check it against the ICSE paper",
           "assigneeId": "lead",
-          "status": "todo"
+          "status": "todo",
+          "kind": "article",
+          "ref": "ibm-blog",
+          "detail": "Use the article as the vendor primary source. Every score in our gap note comes from the paper, not the blog."
         },
         {
           "id": "w4t2",
-          "title": "Emit Java for MOVE, ADD, COMPUTE, and DISPLAY",
-          "assigneeId": "emitter",
-          "status": "todo"
+          "title": "Read the Granite open-source article and the granite.20b.code.cobol model card",
+          "assigneeId": "parser",
+          "status": "todo",
+          "kind": "article",
+          "ref": "granite-blog",
+          "detail": "Keep the Apache models and the product COBOL model apart. The article does not publish a COBOL-to-Java pass rate."
         },
         {
           "id": "w4t3",
-          "title": "Diff GnuCOBOL output against the compiled Java program",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Read the XMainframe paper",
+          "assigneeId": "emitter",
+          "status": "todo",
+          "kind": "paper",
+          "ref": "xmain",
+          "detail": "Domain pretraining, public weights, and about 55% functional accuracy on the published set. This is a baseline, not the translator."
         },
         {
           "id": "w4t4",
-          "title": "Lock the IR schema between parser and emitter",
-          "assigneeId": "parser",
-          "status": "todo"
+          "title": "Read Code Reborn as a claim, not as a result",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "paper",
+          "ref": "reborn",
+          "detail": "Complexity and accuracy headlines stay unpublished until we can reproduce them on our corpus."
         }
       ]
     },
     {
       "id": "w5",
       "month": 2,
-      "monthLabel": "Core transpiler",
+      "monthLabel": "Score",
       "week": 5,
-      "title": "WORKING-STORAGE layout",
-      "deliverable": "PIC analyzer and Java field model",
+      "title": "Stand up the benches",
+      "deliverable": "Cob2Java-Bench, COBOLEval, and COBOL-JavaTrans all run on our machines",
+      "question": "Can we score a translation the way the papers did?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w5t1",
-          "title": "Parse level numbers into a record tree",
-          "assigneeId": "parser",
-          "status": "todo"
+          "title": "Bring up Cob2Java-Bench",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "bench",
+          "ref": "bench",
+          "detail": "Two columns from the first run: compile rate, and exact stdout. The published runs already show those numbers far apart."
         },
         {
           "id": "w5t2",
-          "title": "Map PIC X(n) to fixed-width padded strings",
+          "title": "Bring up COBOLEval",
           "assigneeId": "parser",
-          "status": "todo"
+          "status": "todo",
+          "kind": "bench",
+          "ref": "eval",
+          "detail": "146 small GnuCOBOL tasks. Use them to shake out MOVE, arithmetic, and tables, not as a stand-in for a payroll system."
         },
         {
           "id": "w5t3",
-          "title": "Map PIC S9(n)V9(m) to BigDecimal with an exact scale",
+          "title": "Bring up COBOL-JavaTrans",
           "assigneeId": "emitter",
-          "status": "todo"
+          "status": "todo",
+          "kind": "bench",
+          "ref": "coder",
+          "detail": "143 paired COBOL and Java tasks. This is the set COBOL-Coder’s Pass@1 was reported on."
         },
         {
           "id": "w5t4",
-          "title": "Turn 88-level names into boolean methods",
-          "assigneeId": "emitter",
-          "status": "todo"
+          "title": "Freeze the scorecard",
+          "assigneeId": "lead",
+          "status": "todo",
+          "kind": "build",
+          "ref": "",
+          "detail": "Columns are compile, exact stdout, functional pass, and the corpus name. A number with no corpus is not entered."
         }
       ]
     },
     {
       "id": "w6",
       "month": 2,
-      "monthLabel": "Core transpiler",
+      "monthLabel": "Score",
       "week": 6,
-      "title": "COBOL runtime library",
-      "deliverable": "cobol-runtime-support module with unit tests",
+      "title": "The rule-based baseline",
+      "deliverable": "One scorecard row for opensource COBOL4J, next to the published 86.4%",
+      "question": "What does a translator that is not a model score on our harness?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w6t1",
-          "title": "Add CobolDecimal and fixed-width record helpers",
-          "assigneeId": "emitter",
-          "status": "todo"
+          "title": "Run opensource COBOL4J and record compile rate and exact-output rate",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "bench",
+          "ref": "c4j",
+          "detail": "Put our rates beside the published 86.4% functional pass. Do not average this row with the model rows."
         },
         {
           "id": "w6t2",
-          "title": "Match ON SIZE ERROR truncation and overflow",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Read libcobj for COMP-3 and PIC X while the baseline runs",
+          "assigneeId": "emitter",
+          "status": "todo",
+          "kind": "repo",
+          "ref": "c4j",
+          "detail": "Note the behavior our runtime has to match, and the fact that the emitted Java is verbose on purpose."
         },
         {
           "id": "w6t3",
-          "title": "Map OCCURS tables, with 1-based COBOL indexes",
-          "assigneeId": "emitter",
-          "status": "todo"
+          "title": "List the constructs COBOL4J accepts",
+          "assigneeId": "parser",
+          "status": "todo",
+          "kind": "repo",
+          "ref": "c4j",
+          "detail": "Each construct is in our week-1 subset, or it is an explicit refusal. No silent gaps."
         },
         {
           "id": "w6t4",
-          "title": "Back REDEFINES with a shared byte view",
+          "title": "Enter the baseline row on the scorecard",
           "assigneeId": "lead",
-          "status": "todo"
+          "status": "todo",
+          "kind": "bench",
+          "ref": "c4j",
+          "detail": "This row is the number the later hybrid has to beat on correctness, not on style."
         }
       ]
     },
     {
       "id": "w7",
       "month": 2,
-      "monthLabel": "Core transpiler",
+      "monthLabel": "Score",
       "week": 7,
-      "title": "Procedure control flow",
-      "deliverable": "Java for IF, EVALUATE, and PERFORM",
+      "title": "Open models, same tasks",
+      "deliverable": "Four model rows, each marked reproduced or could-not-run",
+      "question": "Do the published model scores hold when we run them?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w7t1",
-          "title": "Translate IF and EVALUATE into Java branches",
-          "assigneeId": "emitter",
-          "status": "todo"
+          "title": "Run COBOL-Coder 14B on COBOL-JavaTrans",
+          "assigneeId": "lead",
+          "status": "todo",
+          "kind": "model",
+          "ref": "cobcoder-model",
+          "detail": "Record Pass@1. The reported figure stays a citation until this run exists, or the reason it could not run is written down."
         },
         {
           "id": "w7t2",
-          "title": "Translate PERFORM UNTIL and VARYING into loops",
+          "title": "Run DeepSeek-Coder-V2-Lite on the same pairs",
           "assigneeId": "emitter",
-          "status": "todo"
+          "status": "todo",
+          "kind": "model",
+          "ref": "deepseek",
+          "detail": "Same tasks, same columns. This is the untuned comparison, not a fine-tune."
         },
         {
           "id": "w7t3",
-          "title": "Handle PERFORM THRU paragraph ranges",
+          "title": "Run XMainframe-7B and write the delta from about 55%",
           "assigneeId": "parser",
-          "status": "todo"
+          "status": "todo",
+          "kind": "model",
+          "ref": "xmain-model",
+          "detail": "If we cannot run the AISM set, say so and cite 55% as theirs. Do not present it as our measurement."
         },
         {
           "id": "w7t4",
-          "title": "Isolate GO TO programs behind a dispatch loop",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Run Granite-Code-Instruct as the open baseline",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "model",
+          "ref": "granite",
+          "detail": "Keep this row distinct from granite.20b.code.cobol, which we read in week 4 and cannot download."
         }
       ]
     },
     {
       "id": "w8",
       "month": 2,
-      "monthLabel": "Core transpiler",
+      "monthLabel": "Score",
       "week": 8,
-      "title": "Month 2 gate",
-      "deliverable": "About 60% of the corpus passes parity tests",
+      "title": "Compile rate is not a match",
+      "deliverable": "A frontier-model row with both numbers, and a list of harness failures",
+      "question": "What happens when the check is exact stdout, not javac?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w8t1",
-          "title": "Map sequential OPEN, READ, WRITE, and CLOSE",
-          "assigneeId": "emitter",
-          "status": "todo"
+          "title": "Run one frontier model through Cob2Java-Bench",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "bench",
+          "ref": "frontier",
+          "detail": "Record compile rate and exact stdout separately. Published runs put exact match far below the compile rate."
         },
         {
           "id": "w8t2",
-          "title": "Run the differential suite on the medium programs",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Write the rule the build will obey",
+          "assigneeId": "lead",
+          "status": "todo",
+          "kind": "build",
+          "ref": "frontier",
+          "detail": "A model may rename and restructure only after the deterministic Java already passes the diff."
         },
         {
           "id": "w8t3",
-          "title": "Record pass rate and output-match rate for the mid-term review",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Read the false-failures article and audit the red results",
+          "assigneeId": "emitter",
+          "status": "todo",
+          "kind": "article",
+          "ref": "false-fail",
+          "detail": "Log any failure that was a compiler flag, a missing library, or the runner. Those do not count against the translator."
         },
         {
           "id": "w8t4",
-          "title": "Freeze the deterministic core before any LLM rewrite",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Freeze the models allowed in the readability pass",
+          "assigneeId": "parser",
+          "status": "todo",
+          "kind": "model",
+          "ref": "frontier",
+          "detail": "Everything not on this list stays out of the compiler."
         }
       ]
     },
     {
       "id": "w9",
       "month": 3,
-      "monthLabel": "Hybrid pass and workbench",
+      "monthLabel": "Build",
       "week": 9,
-      "title": "Subprograms and edited pictures",
-      "deliverable": "CALL USING plus numeric edit masks",
+      "title": "An AST the model is not allowed to invent",
+      "deliverable": "One COBOL-85 program serialized as AST plus symbol table",
+      "question": "Can we hand a later pass a fixed structure?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w9t1",
-          "title": "Support LINKAGE SECTION and CALL USING",
+          "title": "Parse a fixed-format program with ProLeap, after column cleanup and COPY inlining",
           "assigneeId": "parser",
-          "status": "todo"
+          "status": "todo",
+          "kind": "repo",
+          "ref": "proleap",
+          "detail": "The ICSE paper’s lesson: the model receives signatures. It does not design the classes."
         },
         {
           "id": "w9t2",
-          "title": "Implement edited masks such as PIC Z,ZZ9.99",
-          "assigneeId": "emitter",
-          "status": "todo"
+          "title": "Lock the IR JSON the emitter is allowed to read",
+          "assigneeId": "lead",
+          "status": "todo",
+          "kind": "build",
+          "ref": "icse26",
+          "detail": "Parser and emitter sign the schema. A readability pass may not add fields the symbol table does not have."
         },
         {
           "id": "w9t3",
-          "title": "Add STRING, UNSTRING, and INSPECT helpers",
+          "title": "Hand-translate two small programs into the target Java style",
           "assigneeId": "emitter",
-          "status": "todo"
+          "status": "todo",
+          "kind": "build",
+          "ref": "",
+          "detail": "This is the style guide for the emitter: BigDecimal, fixed-width strings, no double."
         },
         {
           "id": "w9t4",
-          "title": "Add a multi-module payroll program to the corpus",
+          "title": "Record GnuCOBOL golden output for the first 15 programs",
           "assigneeId": "qa",
-          "status": "todo"
+          "status": "todo",
+          "kind": "bench",
+          "ref": "card",
+          "detail": "Stdout, return codes, and file checksums. CardDemo batch programs are in scope. CICS is not."
         }
       ]
     },
     {
       "id": "w10",
       "month": 3,
-      "monthLabel": "Hybrid pass and workbench",
+      "monthLabel": "Build",
       "week": 10,
-      "title": "Guarded readability pass",
-      "deliverable": "Optional rename pass that rolls back on test failure",
+      "title": "Decimals that survive a round trip",
+      "deliverable": "CobolDecimal tests for scale, truncation, and ON SIZE ERROR",
+      "question": "Can a PIC with an implied decimal round-trip?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w10t1",
-          "title": "Keep AST Java as the baseline that always compiles",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Map PIC S9(n)V9(m) to BigDecimal with scale m",
+          "assigneeId": "emitter",
+          "status": "todo",
+          "kind": "spec",
+          "ref": "bigdec",
+          "detail": "RoundingMode DOWN unless the statement says ROUNDED. Equality checks normalize scale first."
         },
         {
           "id": "w10t2",
-          "title": "Add an optional rename and Javadoc pass",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Build the record tree: level numbers, PIC X(n), and 88-levels",
+          "assigneeId": "parser",
+          "status": "todo",
+          "kind": "spec",
+          "ref": "lrm",
+          "detail": "Fixed-width padded strings, and 88-level names as boolean methods."
         },
         {
           "id": "w10t3",
-          "title": "Reject the rewrite automatically when parity fails",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Implement ON SIZE ERROR and REDEFINES as a shared byte view",
+          "assigneeId": "lead",
+          "status": "todo",
+          "kind": "paper",
+          "ref": "sneed",
+          "detail": "One overlay, one byte array. Two Java fields that happen to share a name are not REDEFINES."
         },
         {
           "id": "w10t4",
-          "title": "Map each Java method back to COBOL line numbers",
-          "assigneeId": "emitter",
-          "status": "todo"
+          "title": "Add the numeric edges to the harness",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "bench",
+          "ref": "gnucobol",
+          "detail": "Negatives, nines, rounding boundaries, empty files, and maximum lengths. No silent numeric corruption."
         }
       ]
     },
     {
       "id": "w11",
       "month": 3,
-      "monthLabel": "Hybrid pass and workbench",
+      "monthLabel": "Build",
       "week": 11,
-      "title": "Inspection workbench",
-      "deliverable": "Side-by-side COBOL, AST, Java, and diff",
+      "title": "Control flow the models flatten",
+      "deliverable": "IF, EVALUATE, PERFORM, and one GO TO program matching GnuCOBOL",
+      "question": "Where is a Java loop honest, and where do we need a dispatch loop?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w11t1",
-          "title": "Accept a program and its input file",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Extract the paragraph graph and PERFORM THRU ranges",
+          "assigneeId": "parser",
+          "status": "todo",
+          "kind": "repo",
+          "ref": "rekt",
+          "detail": "Use cobol-rekt as the reference for the control-flow graph, not as a frontend we ship."
         },
         {
           "id": "w11t2",
-          "title": "Show normalized COBOL, the AST, Java, and the execution diff",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Emit IF, EVALUATE, and PERFORM UNTIL / VARYING",
+          "assigneeId": "emitter",
+          "status": "todo",
+          "kind": "build",
+          "ref": "",
+          "detail": "Loops only where the graph is reducible. Fall-through stays fall-through."
         },
         {
           "id": "w11t3",
-          "title": "Link COBOL paragraphs to the generated methods",
-          "assigneeId": "parser",
-          "status": "todo"
+          "title": "Keep GO TO behind a dispatch loop",
+          "assigneeId": "lead",
+          "status": "todo",
+          "kind": "build",
+          "ref": "sneed",
+          "detail": "A readability pass may not turn paragraphs into methods that do not fall through."
         },
         {
           "id": "w11t4",
-          "title": "Export a downloadable Java project",
-          "assigneeId": "emitter",
-          "status": "todo"
+          "title": "Run the differential suite on the medium programs",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "bench",
+          "ref": "bench",
+          "detail": "Record pass rate and exact-output rate. This is the month-3 checkpoint, not a demo."
         }
       ]
     },
     {
       "id": "w12",
       "month": 3,
-      "monthLabel": "Hybrid pass and workbench",
+      "monthLabel": "Build",
       "week": 12,
-      "title": "Month 3 gate",
-      "deliverable": "One command converts and verifies a program",
+      "title": "One command, one score",
+      "deliverable": "A reviewer can convert a program and see the diff without us",
+      "question": "Can the pipeline be run, not narrated?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w12t1",
-          "title": "Connect UI, parser, emitter, compiler, and verifier",
+          "title": "Connect preprocessor, parser, emitter, compiler, and verifier",
           "assigneeId": "lead",
-          "status": "todo"
+          "status": "todo",
+          "kind": "build",
+          "ref": "",
+          "detail": "One command. Grammar features freeze at the end of this week."
         },
         {
           "id": "w12t2",
-          "title": "Freeze grammar features after this week",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Record conversion time, compile rate, and exact-output match",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "bench",
+          "ref": "bench",
+          "detail": "This row goes on the scorecard as our system, before any model rewrite."
         },
         {
           "id": "w12t3",
-          "title": "Record conversion time and Java runtime on a large file",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Emit a downloadable Java project",
+          "assigneeId": "emitter",
+          "status": "todo",
+          "kind": "spec",
+          "ref": "poet",
+          "detail": "JavaPoet prints the Java. It does not decide COBOL semantics."
         },
         {
           "id": "w12t4",
-          "title": "Emit a warning for every unsupported construct",
+          "title": "Warn on every construct outside the week-1 list",
           "assigneeId": "parser",
-          "status": "todo"
+          "status": "todo",
+          "kind": "build",
+          "ref": "lrm",
+          "detail": "Unsupported means a message, never a guessed translation."
         }
       ]
     },
     {
       "id": "w13",
       "month": 4,
-      "monthLabel": "Hardening and defense",
+      "monthLabel": "Defend",
       "week": 13,
-      "title": "Edge-case bug bash",
-      "deliverable": "No silent numeric corruption on the corpus",
+      "title": "A rewrite that is allowed to fail",
+      "deliverable": "A rename and Javadoc pass that rolls back when the diff goes red",
+      "question": "Can a model make the Java readable without changing the result?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w13t1",
-          "title": "Test negatives, rounding boundaries, empty files, and max lengths",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Add the optional rename pass on top of the AST Java",
+          "assigneeId": "lead",
+          "status": "todo",
+          "kind": "model",
+          "ref": "frontier",
+          "detail": "The deterministic Java remains the baseline that always compiles. AISM’s refactor broke correctness about half the time."
         },
         {
           "id": "w13t2",
-          "title": "Fix parser edge cases found in the bug bash",
-          "assigneeId": "parser",
-          "status": "todo"
+          "title": "Reject the rewrite automatically when parity fails",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "bench",
+          "ref": "aism26",
+          "detail": "Keep both outputs. The report should be able to show a rollback, not only a success."
         },
         {
           "id": "w13t3",
-          "title": "Compile generated Java on JDK 21 without warnings",
+          "title": "Map each generated method back to COBOL line numbers",
           "assigneeId": "emitter",
-          "status": "todo"
+          "status": "todo",
+          "kind": "build",
+          "ref": "",
+          "detail": "A diff has to point at the paragraph that produced it."
         },
         {
           "id": "w13t4",
-          "title": "Raise unit coverage on parser, runtime, and emitter",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Confirm the model never receives arithmetic to rewrite",
+          "assigneeId": "parser",
+          "status": "todo",
+          "kind": "build",
+          "ref": "map",
+          "detail": "COMP-3 stays BigDecimal. The pass may rename. It may not recompute."
         }
       ]
     },
     {
       "id": "w14",
       "month": 4,
-      "monthLabel": "Hardening and defense",
+      "monthLabel": "Defend",
       "week": 14,
-      "title": "Evaluation report",
-      "deliverable": "Pass rate, complexity, and a comparison table",
+      "title": "Three rows, one corpus",
+      "deliverable": "The comparison table the report will print",
+      "question": "On our programs, how do rules, a model alone, and the hybrid compare?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w14t1",
           "title": "Score compile rate and exact output match on 20 programs",
           "assigneeId": "qa",
-          "status": "todo"
+          "status": "todo",
+          "kind": "bench",
+          "ref": "bench",
+          "detail": "Same corpus for all three rows. No mixing COBOL-JavaTrans scores into this table."
         },
         {
           "id": "w14t2",
-          "title": "Compare rule-based output, LLM-only output, and the hybrid",
+          "title": "Fill the rule-based, model-only, and hybrid columns",
           "assigneeId": "lead",
-          "status": "todo"
+          "status": "todo",
+          "kind": "bench",
+          "ref": "aism26",
+          "detail": "Cite AISM as prior work. Our cells are our measurements, including cells we could not run."
         },
         {
           "id": "w14t3",
-          "title": "Time GnuCOBOL against the JVM on a long batch file",
+          "title": "Time GnuCOBOL against the JVM on one long batch file",
           "assigneeId": "emitter",
-          "status": "todo"
+          "status": "todo",
+          "kind": "bench",
+          "ref": "gnucobol",
+          "detail": "One file, both runtimes, the commands logged. This is a measurement, not a claim that Java is faster."
         },
         {
           "id": "w14t4",
-          "title": "Draft the architecture diagrams for the report",
+          "title": "Draw the pipeline with the gate in front of the model",
           "assigneeId": "parser",
-          "status": "todo"
+          "status": "todo",
+          "kind": "build",
+          "ref": "icse26",
+          "detail": "The diagram has to show where a failing diff throws the rewrite away."
         }
       ]
     },
     {
       "id": "w15",
       "month": 4,
-      "monthLabel": "Hardening and defense",
+      "monthLabel": "Defend",
       "week": 15,
-      "title": "Package and document",
-      "deliverable": "One command starts the demo environment",
+      "title": "Write from the library",
+      "deliverable": "Report draft, and a demo a reviewer can start with one command",
+      "question": "Can a reader see which paper, model, and score each claim comes from?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w15t1",
-          "title": "Write the supported-grammar table and CLI guide",
-          "assigneeId": "parser",
-          "status": "todo"
+          "title": "Draft the report: gap, pipeline, score table, citations",
+          "assigneeId": "lead",
+          "status": "todo",
+          "kind": "build",
+          "ref": "",
+          "detail": "Every number is either reproduced on our scorecard or marked as cited from a named paper."
         },
         {
           "id": "w15t2",
-          "title": "Package the demo so a reviewer can run it",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Write the supported-grammar table and the CLI guide",
+          "assigneeId": "parser",
+          "status": "todo",
+          "kind": "spec",
+          "ref": "lrm",
+          "detail": "The table is the week-1 list, updated only where a later week explicitly added a construct."
         },
         {
           "id": "w15t3",
-          "title": "Finish the project report with AST examples and test proof",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Package the demo and record a short backup video",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "build",
+          "ref": "",
+          "detail": "The video is the fallback if the live conversion fails. It uses the same command as the package."
         },
         {
           "id": "w15t4",
-          "title": "Record a short backup demo video",
-          "assigneeId": "qa",
-          "status": "todo"
+          "title": "Decide Spring Batch only if the semantics are already green",
+          "assigneeId": "emitter",
+          "status": "todo",
+          "kind": "spec",
+          "ref": "batch",
+          "detail": "If the diff is not green, the report says the structure is later work. Do not restyle a wrong program."
         }
       ]
     },
     {
       "id": "w16",
       "month": 4,
-      "monthLabel": "Hardening and defense",
+      "monthLabel": "Defend",
       "week": 16,
-      "title": "Viva rehearsal",
-      "deliverable": "Live conversion plus individual defense",
+      "title": "Defend the decisions",
+      "deliverable": "A tagged release, and a live conversion of a program nobody practiced",
+      "question": "Can each seat defend the decision they own?",
       "signedOff": false,
       "tasks": [
         {
           "id": "w16t1",
-          "title": "Prepare an unseen COBOL program for a live conversion",
+          "title": "Prepare an unseen COBOL program and convert it live",
           "assigneeId": "lead",
-          "status": "todo"
+          "status": "todo",
+          "kind": "build",
+          "ref": "",
+          "detail": "The program is not one of the twenty scored in week 14. The team has not walked it beforehand."
         },
         {
           "id": "w16t2",
-          "title": "Rehearse the end-to-end data flow with every seat",
-          "assigneeId": "lead",
-          "status": "todo"
+          "title": "Walk the AST and the symbol table on that program",
+          "assigneeId": "parser",
+          "status": "todo",
+          "kind": "build",
+          "ref": "proleap",
+          "detail": "Show COPY resolution and one construct we refused, with the warning."
         },
         {
           "id": "w16t3",
-          "title": "Prepare answers on REDEFINES, COMP-3, and GO TO",
+          "title": "Defend REDEFINES, COMP-3, and GO TO from the spec and from Sneed",
           "assigneeId": "emitter",
-          "status": "todo"
+          "status": "todo",
+          "kind": "paper",
+          "ref": "sneed",
+          "detail": "Answers cite the language reference and the type map, not a secondary blog."
         },
         {
           "id": "w16t4",
-          "title": "Tag the release the team will demo",
-          "assigneeId": "parser",
-          "status": "todo"
+          "title": "Walk the scorecard, including every cited number",
+          "assigneeId": "qa",
+          "status": "todo",
+          "kind": "bench",
+          "ref": "bench",
+          "detail": "For each cell: reproduced, or cited, and from which paper or article. No cell without a source."
         }
       ]
     }
-  ],
-  "resources": []
+  ]
 }
