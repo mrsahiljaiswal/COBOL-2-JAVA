@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Progress — COBOL to Java Lab</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem("c2j-theme");
+      var theme = stored || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="mark" href="/">
+      <span class="mark-badge" aria-hidden="true">C</span>
+      <span class="mark-copy">
+        <span class="mark-kicker">Migration lab</span>
+        <span class="mark-name">COBOL → Java</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Library</a>
+      <a href="/progress.html" aria-current="page">Progress</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <header class="mast">
+      <h1>Sixteen weeks, four seats.</h1>
+      <p class="lede">Tasks are already split across the lead, the parser, the Java emitter, and verification. Put a name on a seat, or send an invite link. Everyone using this server sees the same board.</p>
+    </header>
+    <div id="board-error"></div>
+    <div id="stats" class="stats"></div>
+    <div class="desk">
+      <section>
+        <div class="toolbar">
+          <label>Show tasks for
+            <select id="focus"></select>
+          </label>
+        </div>
+        <div id="weeks"></div>
+      </section>
+      <aside id="roster" class="roster" aria-label="Project seats"></aside>
+    </div>
+  </main>
+  <p class="footer">The board is shared with everyone who opens this site. Invite links use this site’s address. Saved marks and your notes stay in this browser.</p>
+  <script src="/theme.js"></script>
+  <script src="/progress.js"></script>
+</body>
+</html>

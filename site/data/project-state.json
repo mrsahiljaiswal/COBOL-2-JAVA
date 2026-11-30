@@ -1,0 +1,607 @@
+{
+  "project": {
+    "name": "COBOL to Java",
+    "horizon": "16 weeks"
+  },
+  "members": [
+    {
+      "id": "lead",
+      "role": "Team lead",
+      "focus": "IR contract, runtime, reviews",
+      "name": "Sahil Jaiswal",
+      "email": "",
+      "status": "active",
+      "inviteCode": null
+    },
+    {
+      "id": "parser",
+      "role": "Compiler frontend",
+      "focus": "Preprocessor, AST, symbol table",
+      "name": "",
+      "email": "",
+      "status": "open",
+      "inviteCode": null
+    },
+    {
+      "id": "emitter",
+      "role": "Java backend",
+      "focus": "Runtime library and code emission",
+      "name": "",
+      "email": "",
+      "status": "open",
+      "inviteCode": null
+    },
+    {
+      "id": "qa",
+      "role": "Verification",
+      "focus": "Corpus, parity harness, workbench",
+      "name": "",
+      "email": "",
+      "status": "open",
+      "inviteCode": null
+    }
+  ],
+  "weeks": [
+    {
+      "id": "w1",
+      "month": 1,
+      "monthLabel": "Foundation",
+      "week": 1,
+      "title": "Scope lock and benchmark corpus",
+      "deliverable": "Frozen COBOL-85 subset and 15 benchmark programs",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w1t1",
+          "title": "Install GnuCOBOL and JDK 21 on every machine",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w1t2",
+          "title": "Collect 15–25 self-contained batch COBOL programs",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w1t3",
+          "title": "Write the in-scope and out-of-scope construct list",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w1t4",
+          "title": "Create the Git repository, branch rules, and CI job",
+          "assigneeId": "parser",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "month": 1,
+      "monthLabel": "Foundation",
+      "week": 2,
+      "title": "Golden output harness",
+      "deliverable": "GnuCOBOL runner that records stdout and output files",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w2t1",
+          "title": "Compile the benchmark programs with GnuCOBOL",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w2t2",
+          "title": "Build deterministic input files, including numeric edge cases",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w2t3",
+          "title": "Record golden stdout, return codes, and file checksums",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w2t4",
+          "title": "Hand-translate two small COBOL programs into the target Java style",
+          "assigneeId": "emitter",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "month": 1,
+      "monthLabel": "Foundation",
+      "week": 3,
+      "title": "Preprocessor and parser",
+      "deliverable": "Fixed-format normalizer and a COBOL-85 AST",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w3t1",
+          "title": "Strip columns 1–6 and handle column-7 comments and continuations",
+          "assigneeId": "parser",
+          "status": "todo"
+        },
+        {
+          "id": "w3t2",
+          "title": "Inline COPY copybooks before parse",
+          "assigneeId": "parser",
+          "status": "todo"
+        },
+        {
+          "id": "w3t3",
+          "title": "Wire ProLeap or the ANTLR Cobol85 grammar",
+          "assigneeId": "parser",
+          "status": "todo"
+        },
+        {
+          "id": "w3t4",
+          "title": "Serialize the AST and symbol table to JSON",
+          "assigneeId": "lead",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "month": 1,
+      "monthLabel": "Foundation",
+      "week": 4,
+      "title": "Month 1 gate",
+      "deliverable": "One program goes COBOL to Java and matches GnuCOBOL",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w4t1",
+          "title": "Connect preprocessor, parser, and a minimal IR",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w4t2",
+          "title": "Emit Java for MOVE, ADD, COMPUTE, and DISPLAY",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w4t3",
+          "title": "Diff GnuCOBOL output against the compiled Java program",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w4t4",
+          "title": "Lock the IR schema between parser and emitter",
+          "assigneeId": "parser",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "month": 2,
+      "monthLabel": "Core transpiler",
+      "week": 5,
+      "title": "WORKING-STORAGE layout",
+      "deliverable": "PIC analyzer and Java field model",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w5t1",
+          "title": "Parse level numbers into a record tree",
+          "assigneeId": "parser",
+          "status": "todo"
+        },
+        {
+          "id": "w5t2",
+          "title": "Map PIC X(n) to fixed-width padded strings",
+          "assigneeId": "parser",
+          "status": "todo"
+        },
+        {
+          "id": "w5t3",
+          "title": "Map PIC S9(n)V9(m) to BigDecimal with an exact scale",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w5t4",
+          "title": "Turn 88-level names into boolean methods",
+          "assigneeId": "emitter",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "month": 2,
+      "monthLabel": "Core transpiler",
+      "week": 6,
+      "title": "COBOL runtime library",
+      "deliverable": "cobol-runtime-support module with unit tests",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w6t1",
+          "title": "Add CobolDecimal and fixed-width record helpers",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w6t2",
+          "title": "Match ON SIZE ERROR truncation and overflow",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w6t3",
+          "title": "Map OCCURS tables, with 1-based COBOL indexes",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w6t4",
+          "title": "Back REDEFINES with a shared byte view",
+          "assigneeId": "lead",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "month": 2,
+      "monthLabel": "Core transpiler",
+      "week": 7,
+      "title": "Procedure control flow",
+      "deliverable": "Java for IF, EVALUATE, and PERFORM",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w7t1",
+          "title": "Translate IF and EVALUATE into Java branches",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w7t2",
+          "title": "Translate PERFORM UNTIL and VARYING into loops",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w7t3",
+          "title": "Handle PERFORM THRU paragraph ranges",
+          "assigneeId": "parser",
+          "status": "todo"
+        },
+        {
+          "id": "w7t4",
+          "title": "Isolate GO TO programs behind a dispatch loop",
+          "assigneeId": "lead",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "month": 2,
+      "monthLabel": "Core transpiler",
+      "week": 8,
+      "title": "Month 2 gate",
+      "deliverable": "About 60% of the corpus passes parity tests",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w8t1",
+          "title": "Map sequential OPEN, READ, WRITE, and CLOSE",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w8t2",
+          "title": "Run the differential suite on the medium programs",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w8t3",
+          "title": "Record pass rate and output-match rate for the mid-term review",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w8t4",
+          "title": "Freeze the deterministic core before any LLM rewrite",
+          "assigneeId": "qa",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "month": 3,
+      "monthLabel": "Hybrid pass and workbench",
+      "week": 9,
+      "title": "Subprograms and edited pictures",
+      "deliverable": "CALL USING plus numeric edit masks",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w9t1",
+          "title": "Support LINKAGE SECTION and CALL USING",
+          "assigneeId": "parser",
+          "status": "todo"
+        },
+        {
+          "id": "w9t2",
+          "title": "Implement edited masks such as PIC Z,ZZ9.99",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w9t3",
+          "title": "Add STRING, UNSTRING, and INSPECT helpers",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w9t4",
+          "title": "Add a multi-module payroll program to the corpus",
+          "assigneeId": "qa",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "month": 3,
+      "monthLabel": "Hybrid pass and workbench",
+      "week": 10,
+      "title": "Guarded readability pass",
+      "deliverable": "Optional rename pass that rolls back on test failure",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w10t1",
+          "title": "Keep AST Java as the baseline that always compiles",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w10t2",
+          "title": "Add an optional rename and Javadoc pass",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w10t3",
+          "title": "Reject the rewrite automatically when parity fails",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w10t4",
+          "title": "Map each Java method back to COBOL line numbers",
+          "assigneeId": "emitter",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "month": 3,
+      "monthLabel": "Hybrid pass and workbench",
+      "week": 11,
+      "title": "Inspection workbench",
+      "deliverable": "Side-by-side COBOL, AST, Java, and diff",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w11t1",
+          "title": "Accept a program and its input file",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w11t2",
+          "title": "Show normalized COBOL, the AST, Java, and the execution diff",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w11t3",
+          "title": "Link COBOL paragraphs to the generated methods",
+          "assigneeId": "parser",
+          "status": "todo"
+        },
+        {
+          "id": "w11t4",
+          "title": "Export a downloadable Java project",
+          "assigneeId": "emitter",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "month": 3,
+      "monthLabel": "Hybrid pass and workbench",
+      "week": 12,
+      "title": "Month 3 gate",
+      "deliverable": "One command converts and verifies a program",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w12t1",
+          "title": "Connect UI, parser, emitter, compiler, and verifier",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w12t2",
+          "title": "Freeze grammar features after this week",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w12t3",
+          "title": "Record conversion time and Java runtime on a large file",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w12t4",
+          "title": "Emit a warning for every unsupported construct",
+          "assigneeId": "parser",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w13",
+      "month": 4,
+      "monthLabel": "Hardening and defense",
+      "week": 13,
+      "title": "Edge-case bug bash",
+      "deliverable": "No silent numeric corruption on the corpus",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w13t1",
+          "title": "Test negatives, rounding boundaries, empty files, and max lengths",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w13t2",
+          "title": "Fix parser edge cases found in the bug bash",
+          "assigneeId": "parser",
+          "status": "todo"
+        },
+        {
+          "id": "w13t3",
+          "title": "Compile generated Java on JDK 21 without warnings",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w13t4",
+          "title": "Raise unit coverage on parser, runtime, and emitter",
+          "assigneeId": "lead",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "month": 4,
+      "monthLabel": "Hardening and defense",
+      "week": 14,
+      "title": "Evaluation report",
+      "deliverable": "Pass rate, complexity, and a comparison table",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w14t1",
+          "title": "Score compile rate and exact output match on 20 programs",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w14t2",
+          "title": "Compare rule-based output, LLM-only output, and the hybrid",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w14t3",
+          "title": "Time GnuCOBOL against the JVM on a long batch file",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w14t4",
+          "title": "Draft the architecture diagrams for the report",
+          "assigneeId": "parser",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "month": 4,
+      "monthLabel": "Hardening and defense",
+      "week": 15,
+      "title": "Package and document",
+      "deliverable": "One command starts the demo environment",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w15t1",
+          "title": "Write the supported-grammar table and CLI guide",
+          "assigneeId": "parser",
+          "status": "todo"
+        },
+        {
+          "id": "w15t2",
+          "title": "Package the demo so a reviewer can run it",
+          "assigneeId": "qa",
+          "status": "todo"
+        },
+        {
+          "id": "w15t3",
+          "title": "Finish the project report with AST examples and test proof",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w15t4",
+          "title": "Record a short backup demo video",
+          "assigneeId": "qa",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "month": 4,
+      "monthLabel": "Hardening and defense",
+      "week": 16,
+      "title": "Viva rehearsal",
+      "deliverable": "Live conversion plus individual defense",
+      "signedOff": false,
+      "tasks": [
+        {
+          "id": "w16t1",
+          "title": "Prepare an unseen COBOL program for a live conversion",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w16t2",
+          "title": "Rehearse the end-to-end data flow with every seat",
+          "assigneeId": "lead",
+          "status": "todo"
+        },
+        {
+          "id": "w16t3",
+          "title": "Prepare answers on REDEFINES, COMP-3, and GO TO",
+          "assigneeId": "emitter",
+          "status": "todo"
+        },
+        {
+          "id": "w16t4",
+          "title": "Tag the release the team will demo",
+          "assigneeId": "parser",
+          "status": "todo"
+        }
+      ]
+    }
+  ],
+  "resources": []
+}

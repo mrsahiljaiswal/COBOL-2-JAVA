@@ -1,0 +1,11 @@
+{
+  "name": "cobol-to-java-lab",
+  "private": true,
+  "description": "Resource library and shared progress tracker for the COBOL to Java project.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
