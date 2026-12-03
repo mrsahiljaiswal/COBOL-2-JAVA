@@ -1,3 +1,30 @@
+window.PAPER_THEMES = [
+  {
+    id: "clashes",
+    title: "Java has no statement for the COBOL that matters",
+    text: "Overlays, packed decimals, and GO TO have no Java keyword, so these three keep a structural map and allow a readability rewrite only after execution already matches.",
+    ids: ["sneed", "icosse", "gandhi"],
+  },
+  {
+    id: "structure",
+    title: "Hand the model a structure",
+    text: "Class signatures, call-graph order, and a rule engine come first, and the model only fills in what that analysis already fixed.",
+    ids: ["icse26", "alpha", "kcob"],
+  },
+  {
+    id: "scores",
+    title: "A score belongs to the corpus under it",
+    text: "COBOL4J’s 86.4% and XMainframe’s about 55% were measured on named programs, and a complexity drop stays a claim until this team reproduces it.",
+    ids: ["aism26", "xmain", "reborn"],
+  },
+  {
+    id: "proof",
+    title: "Compiling is not the same as matching",
+    text: "A green compile still hides wrong results, so these papers cover the bug classes, tests generated from COBOL, a mock on a real boundary, and a quality judge that misses a one-cent error.",
+    ids: ["lost", "test2504", "val2506", "qual2507"],
+  },
+];
+
 window.LIBRARY = [
   {
     id: "icse26",

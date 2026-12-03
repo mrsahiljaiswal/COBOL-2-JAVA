@@ -50,10 +50,15 @@
     return custom.concat(window.LIBRARY);
   }
 
+  function themeFor(id) {
+    return (window.PAPER_THEMES || []).find((theme) => theme.ids.includes(id));
+  }
+
   function matches(item) {
     if (kind === "saved" && !saved.has(item.id)) return false;
     if (kind !== "all" && kind !== "saved" && item.kind !== kind) return false;
     if (!query) return true;
+    const theme = themeFor(item.id);
     const hay = [
       item.title,
       item.source,
@@ -63,6 +68,8 @@
       item.limit,
       item.year,
       notes[item.id],
+      theme && theme.title,
+      theme && theme.text,
     ].join(" ").toLowerCase();
     return hay.includes(query);
   }
@@ -80,6 +87,55 @@
     );
   }
 
+  function entryHtml(item) {
+    const isOpen = open.has(item.id);
+    const note = notes[item.id] || "";
+    return (
+      '<article class="entry" id="item-' + esc(item.id) + '">' +
+        '<div class="entry-meta"><b>' + esc(item.year) + "</b>" + esc(item.source) +
+          (item.custom ? "<br>Added by the team" : "") +
+        "</div>" +
+        "<div>" +
+          '<p class="kind">' + esc(KIND_LABEL[item.kind] || "Resource") + "</p>" +
+          '<h2><a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.title) + "</a></h2>" +
+          '<p class="summary">' + esc(item.summary) + "</p>" +
+          '<div class="entry-actions">' +
+            '<button type="button" class="text-btn" data-open="' + esc(item.id) + '">' +
+              (isOpen ? "Hide write-up" : "Problem, approach, limit") +
+            "</button>" +
+            '<button type="button" class="text-btn" data-save="' + esc(item.id) + '" aria-pressed="' +
+              (saved.has(item.id) ? "true" : "false") + '">' +
+              (saved.has(item.id) ? "Saved" : "Save") +
+            "</button>" +
+            (item.custom
+              ? '<button type="button" class="text-btn" data-remove="' + esc(item.id) + '">Remove</button>'
+              : "") +
+          "</div>" +
+          '<label class="note-box"><span>Your note</span>' +
+            '<textarea data-note="' + esc(item.id) + '" rows="2" maxlength="2000" placeholder="Why this matters for your part of the project">' +
+              esc(note) +
+            "</textarea>" +
+          "</label>" +
+        "</div>" +
+        writeUp(item) +
+      "</article>"
+    );
+  }
+
+  function themeBlock(theme, group) {
+    const label = group.length + (group.length === 1 ? " paper" : " papers");
+    return (
+      '<section class="theme-block" id="theme-' + esc(theme.id) + '">' +
+        '<header class="theme-head">' +
+          '<p class="theme-kicker">' + esc(label) + "</p>" +
+          "<h2>" + esc(theme.title) + "</h2>" +
+          '<p class="theme-text">' + esc(theme.text) + "</p>" +
+        "</header>" +
+        group.map(entryHtml).join("") +
+      "</section>"
+    );
+  }
+
   function render() {
     const visible = items().filter(matches);
     count.textContent = visible.length + (visible.length === 1 ? " entry" : " entries");
@@ -87,40 +143,25 @@
       catalog.innerHTML = '<p class="empty">Nothing in the library matches that filter.</p>';
       return;
     }
-    catalog.innerHTML = visible.map((item) => {
-      const isOpen = open.has(item.id);
-      const note = notes[item.id] || "";
-      return (
-        '<article class="entry" id="item-' + esc(item.id) + '">' +
-          '<div class="entry-meta"><b>' + esc(item.year) + "</b>" + esc(item.source) +
-            (item.custom ? "<br>Added by the team" : "") +
-          "</div>" +
-          "<div>" +
-            '<p class="kind">' + esc(KIND_LABEL[item.kind] || "Resource") + "</p>" +
-            '<h2><a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.title) + "</a></h2>" +
-            '<p class="summary">' + esc(item.summary) + "</p>" +
-            '<div class="entry-actions">' +
-              '<button type="button" class="text-btn" data-open="' + esc(item.id) + '">' +
-                (isOpen ? "Hide write-up" : "Problem, approach, limit") +
-              "</button>" +
-              '<button type="button" class="text-btn" data-save="' + esc(item.id) + '" aria-pressed="' +
-                (saved.has(item.id) ? "true" : "false") + '">' +
-                (saved.has(item.id) ? "Saved" : "Save") +
-              "</button>" +
-              (item.custom
-                ? '<button type="button" class="text-btn" data-remove="' + esc(item.id) + '">Remove</button>'
-                : "") +
-            "</div>" +
-            '<label class="note-box"><span>Your note</span>' +
-              '<textarea data-note="' + esc(item.id) + '" rows="2" maxlength="2000" placeholder="Why this matters for your part of the project">' +
-                esc(note) +
-              "</textarea>" +
-            "</label>" +
-          "</div>" +
-          writeUp(item) +
-        "</article>"
-      );
-    }).join("");
+    const grouped = (kind === "all" || kind === "paper" || kind === "saved") && window.PAPER_THEMES;
+    if (!grouped) {
+      catalog.innerHTML = visible.map(entryHtml).join("");
+    } else {
+      const byId = new Map(visible.map((item) => [item.id, item]));
+      const used = new Set();
+      const themes = window.PAPER_THEMES.map((theme) => {
+        const group = theme.ids.map((id) => byId.get(id)).filter(Boolean);
+        group.forEach((item) => used.add(item.id));
+        return group.length ? themeBlock(theme, group) : "";
+      }).join("");
+      const rest = visible.filter((item) => !used.has(item.id));
+      const added = rest.filter((item) => item.custom);
+      const others = rest.filter((item) => !item.custom);
+      catalog.innerHTML =
+        added.map(entryHtml).join("") +
+        themes +
+        others.map(entryHtml).join("");
+    }
     if (requested && !libraryRevealed) {
       const node = document.getElementById("item-" + requested);
       if (node) {

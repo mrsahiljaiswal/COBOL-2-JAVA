@@ -413,6 +413,42 @@ html[data-theme="dark"] .icon-sun { display: block; }
   margin-top: 8px;
 }
 
+.theme-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+  scroll-margin-top: 88px;
+}
+
+.theme-head {
+  padding: 4px 2px 0;
+}
+
+.theme-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.theme-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.theme-text {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 16px;
+}
+
 .entry {
   display: grid;
   grid-template-columns: 148px minmax(0, 1fr);
